@@ -1,0 +1,43 @@
+import { useParams, useNavigate } from 'react-router'
+
+const Blog = ({ blogs, user, onLike, onDelete }) => {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const blog = blogs.find((b) => b.id === id)
+
+  if (!blog) {
+    return null
+  }
+
+  const canDelete = user && blog.user && user.username === blog.user.username
+
+  const handleDelete = async () => {
+    if (window.confirm(`Remove blog ${blog.title} by ${blog.author}?`)) {
+      await onDelete(blog.id)
+      navigate('/')
+    }
+  }
+
+  return (
+    <div>
+      <h2>
+        {blog.title} {blog.author}
+      </h2>
+      <div>
+        <a href={blog.url}>{blog.url}</a>
+      </div>
+      <div>
+        {blog.likes} likes{' '}
+        <button onClick={() => onLike(blog)}>like</button>
+      </div>
+      <div>added by {blog.user.name}</div>
+      {canDelete && (
+        <div>
+          <button onClick={handleDelete}>remove</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default Blog

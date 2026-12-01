@@ -8,6 +8,7 @@ import BlogList from './components/BlogList'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const STORAGE_KEY = 'loggedBlogappUser'
 
@@ -84,24 +85,26 @@ const App = () => {
   return (
     <div>
       <Menu user={user} onLogout={handleLogout} />
-      <h1>blog app</h1>
-      <Notification notification={notification} />
-      <Routes>
-        <Route path="/" element={<BlogList blogs={blogs} />} />
-        <Route
-          path="/blogs/:id"
-          element={
-            <Blog
-              blogs={blogs}
-              user={user}
-              onLike={likeBlog}
-              onDelete={deleteBlog}
-            />
-          }
-        />
-        <Route path="/new" element={<BlogForm createBlog={createBlog} />} />
-        <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
-      </Routes>
+      <ErrorBoundary>
+        <h1>blog app</h1>
+        <Notification notification={notification} />
+        <Routes>
+          <Route path="/" element={<BlogList blogs={blogs} />} />
+          <Route
+            path="/blogs/:id"
+            element={
+              <Blog
+                blogs={blogs}
+                user={user}
+                onLike={likeBlog}
+                onDelete={deleteBlog}
+              />
+            }
+          />
+          <Route path="/new" element={<BlogForm createBlog={createBlog} />} />
+          <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
+        </Routes>
+      </ErrorBoundary>
     </div>
   )
 }

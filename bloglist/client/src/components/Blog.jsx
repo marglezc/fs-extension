@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router'
+import NotFound from './NotFound'
 
 const Blog = ({ blogs, user, onLike, onDelete }) => {
   const { id } = useParams()
@@ -6,7 +7,7 @@ const Blog = ({ blogs, user, onLike, onDelete }) => {
   const blog = blogs.find((b) => b.id === id)
 
   if (!blog) {
-    return null
+    return <NotFound />
   }
 
   const canDelete = user && blog.user && user.username === blog.user.username

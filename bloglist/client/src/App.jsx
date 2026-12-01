@@ -9,6 +9,7 @@ import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import ErrorBoundary from './components/ErrorBoundary'
+import NotFound from './components/NotFound'
 
 const STORAGE_KEY = 'loggedBlogappUser'
 
@@ -103,6 +104,7 @@ const App = () => {
           />
           <Route path="/new" element={<BlogForm createBlog={createBlog} />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
     </div>

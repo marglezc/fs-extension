@@ -12,6 +12,23 @@ const useBlogStore = create((set) => ({
     set((state) => ({ blogs: state.blogs.concat(createdBlog) }))
     return createdBlog
   },
+  likeBlog: async (blog) => {
+    const updated = await blogService.update(blog.id, {
+      ...blog,
+      likes: blog.likes + 1,
+      user: blog.user?.id || blog.user,
+    })
+    set((state) => ({
+      blogs: state.blogs.map((b) => (b.id === blog.id ? updated : b)),
+    }))
+    return updated
+  },
+  deleteBlog: async (id) => {
+    await blogService.remove(id)
+    set((state) => ({
+      blogs: state.blogs.filter((b) => b.id !== id),
+    }))
+  },
 }))
 
 export default useBlogStore

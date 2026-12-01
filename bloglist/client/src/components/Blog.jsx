@@ -2,10 +2,12 @@ import { useParams, useNavigate } from 'react-router'
 import NotFound from './NotFound'
 import useBlogStore from '../stores/blogStore'
 
-const Blog = ({ user, onLike, onDelete }) => {
+const Blog = ({ user }) => {
   const { id } = useParams()
   const navigate = useNavigate()
   const blogs = useBlogStore((state) => state.blogs)
+  const likeBlog = useBlogStore((state) => state.likeBlog)
+  const deleteBlog = useBlogStore((state) => state.deleteBlog)
   const blog = blogs.find((b) => b.id === id)
 
   if (!blog) {
@@ -16,7 +18,7 @@ const Blog = ({ user, onLike, onDelete }) => {
 
   const handleDelete = async () => {
     if (window.confirm(`Remove blog ${blog.title} by ${blog.author}?`)) {
-      await onDelete(blog.id)
+      await deleteBlog(blog.id)
       navigate('/')
     }
   }
@@ -30,7 +32,7 @@ const Blog = ({ user, onLike, onDelete }) => {
         <a href={blog.url}>{blog.url}</a>
       </div>
       <div>
-        {blog.likes} likes <button onClick={() => onLike(blog)}>like</button>
+        {blog.likes} likes <button onClick={() => likeBlog(blog)}>like</button>
       </div>
       <div>added by {blog.user.name}</div>
       {canDelete && (

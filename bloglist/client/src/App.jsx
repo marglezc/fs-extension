@@ -52,20 +52,6 @@ const App = () => {
     setUser(null)
   }
 
-  const likeBlog = async (blog) => {
-    await blogService.update(blog.id, {
-      ...blog,
-      likes: blog.likes + 1,
-      user: blog.user?.id || blog.user,
-    })
-    await initializeBlogs()
-  }
-
-  const deleteBlog = async (id) => {
-    await blogService.remove(id)
-    await initializeBlogs()
-  }
-
   return (
     <div>
       <Menu user={user} onLogout={handleLogout} />
@@ -74,12 +60,7 @@ const App = () => {
         <Notification />
         <Routes>
           <Route path="/" element={<BlogList />} />
-          <Route
-            path="/blogs/:id"
-            element={
-              <Blog user={user} onLike={likeBlog} onDelete={deleteBlog} />
-            }
-          />
+          <Route path="/blogs/:id" element={<Blog user={user} />} />
           <Route path="/new" element={<BlogForm />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="*" element={<NotFound />} />

@@ -4,7 +4,9 @@ const Notification = ({ notification }) => {
   }
 
   return (
-    <div className={`notification ${notification.type === 'error' ? 'error' : ''}`}>
+    <div
+      className={`notification ${notification.type === 'error' ? 'error' : ''}`}
+    >
       {notification.message}
     </div>
   )

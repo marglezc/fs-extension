@@ -28,8 +28,7 @@ const Blog = ({ blogs, user, onLike, onDelete }) => {
         <a href={blog.url}>{blog.url}</a>
       </div>
       <div>
-        {blog.likes} likes{' '}
-        <button onClick={() => onLike(blog)}>like</button>
+        {blog.likes} likes <button onClick={() => onLike(blog)}>like</button>
       </div>
       <div>added by {blog.user.name}</div>
       {canDelete && (

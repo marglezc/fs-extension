@@ -14,8 +14,7 @@ const Menu = ({ user, onLogout }) => {
             new blog
           </Link>
           <span>
-            {user.name} logged in{' '}
-            <button onClick={onLogout}>logout</button>
+            {user.name} logged in <button onClick={onLogout}>logout</button>
           </span>
         </>
       ) : (

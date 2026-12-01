@@ -11,6 +11,9 @@ const Menu = () => {
       <Link style={padding} to="/">
         blogs
       </Link>
+      <Link style={padding} to="/users">
+        users
+      </Link>
       {user ? (
         <>
           <Link style={padding} to="/new">

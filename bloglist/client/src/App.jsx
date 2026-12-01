@@ -7,6 +7,7 @@ import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Users from './components/Users'
+import User from './components/User'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import useBlogStore from './stores/blogStore'
@@ -29,6 +30,7 @@ const App = () => {
           <Route path="/blogs/:id" element={<Blog />} />
           <Route path="/new" element={<BlogForm />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/users/:id" element={<User />} />
           <Route path="/login" element={<LoginForm />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
+import useBlogStore from '../stores/blogStore'
 
-const BlogList = ({ blogs }) => {
+const BlogList = () => {
+  const blogs = useBlogStore((state) => state.blogs)
   const sortedBlogs = [...blogs].sort((a, b) => b.likes - a.likes)
 
   return (

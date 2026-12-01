@@ -1,19 +1,28 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import useBlogStore from '../stores/blogStore'
+import useNotificationStore from '../stores/notificationStore'
 
-const BlogForm = ({ createBlog }) => {
+const BlogForm = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+  const createBlog = useBlogStore((state) => state.createBlog)
+  const notify = useNotificationStore((state) => state.notify)
   const navigate = useNavigate()
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await createBlog({ title, author, url })
-    setTitle('')
-    setAuthor('')
-    setUrl('')
-    navigate('/')
+    try {
+      const createdBlog = await createBlog({ title, author, url })
+      notify(`a new blog ${createdBlog.title} by ${createdBlog.author} added`)
+      setTitle('')
+      setAuthor('')
+      setUrl('')
+      navigate('/')
+    } catch {
+      notify('failed to create blog', 'error')
+    }
   }
 
   return (

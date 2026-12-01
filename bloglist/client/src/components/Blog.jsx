@@ -1,9 +1,11 @@
 import { useParams, useNavigate } from 'react-router'
 import NotFound from './NotFound'
+import useBlogStore from '../stores/blogStore'
 
-const Blog = ({ blogs, user, onLike, onDelete }) => {
+const Blog = ({ user, onLike, onDelete }) => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const blogs = useBlogStore((state) => state.blogs)
   const blog = blogs.find((b) => b.id === id)
 
   if (!blog) {

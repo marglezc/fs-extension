@@ -11,11 +11,11 @@ import LoginForm from './components/LoginForm'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import useNotificationStore from './stores/notificationStore'
+import useBlogStore from './stores/blogStore'
 
 const STORAGE_KEY = 'loggedBlogappUser'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([])
   const [user, setUser] = useState(() => {
     const loggedUserJSON = window.localStorage.getItem(STORAGE_KEY)
     if (loggedUserJSON) {
@@ -26,12 +26,11 @@ const App = () => {
     return null
   })
   const notify = useNotificationStore((state) => state.notify)
+  const initializeBlogs = useBlogStore((state) => state.initializeBlogs)
 
   useEffect(() => {
-    blogService.getAll().then((initialBlogs) => {
-      setBlogs(initialBlogs)
-    })
-  }, [])
+    initializeBlogs()
+  }, [initializeBlogs])
 
   const handleLogin = async (credentials) => {
     try {
@@ -53,28 +52,18 @@ const App = () => {
     setUser(null)
   }
 
-  const createBlog = async (blogObject) => {
-    try {
-      const createdBlog = await blogService.create(blogObject)
-      setBlogs((prev) => prev.concat(createdBlog))
-      notify(`a new blog ${createdBlog.title} by ${createdBlog.author} added`)
-    } catch {
-      notify('failed to create blog', 'error')
-    }
-  }
-
   const likeBlog = async (blog) => {
-    const updated = await blogService.update(blog.id, {
+    await blogService.update(blog.id, {
       ...blog,
       likes: blog.likes + 1,
       user: blog.user?.id || blog.user,
     })
-    setBlogs((prev) => prev.map((b) => (b.id === blog.id ? updated : b)))
+    await initializeBlogs()
   }
 
   const deleteBlog = async (id) => {
     await blogService.remove(id)
-    setBlogs((prev) => prev.filter((b) => b.id !== id))
+    await initializeBlogs()
   }
 
   return (
@@ -84,19 +73,14 @@ const App = () => {
         <h1>blog app</h1>
         <Notification />
         <Routes>
-          <Route path="/" element={<BlogList blogs={blogs} />} />
+          <Route path="/" element={<BlogList />} />
           <Route
             path="/blogs/:id"
             element={
-              <Blog
-                blogs={blogs}
-                user={user}
-                onLike={likeBlog}
-                onDelete={deleteBlog}
-              />
+              <Blog user={user} onLike={likeBlog} onDelete={deleteBlog} />
             }
           />
-          <Route path="/new" element={<BlogForm createBlog={createBlog} />} />
+          <Route path="/new" element={<BlogForm />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

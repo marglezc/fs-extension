@@ -1,18 +1,25 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import useUserStore from '../stores/userStore'
+import useNotificationStore from '../stores/notificationStore'
 
-const LoginForm = ({ onLogin }) => {
+const LoginForm = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const login = useUserStore((state) => state.login)
+  const notify = useNotificationStore((state) => state.notify)
   const navigate = useNavigate()
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    const ok = await onLogin({ username, password })
-    if (ok) {
+    try {
+      const loggedInUser = await login({ username, password })
+      notify(`Welcome back, ${loggedInUser.name}`)
       setUsername('')
       setPassword('')
       navigate('/')
+    } catch {
+      notify('wrong username or password', 'error')
     }
   }
 

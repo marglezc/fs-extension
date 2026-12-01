@@ -1,10 +1,12 @@
 import { useParams, useNavigate } from 'react-router'
 import NotFound from './NotFound'
 import useBlogStore from '../stores/blogStore'
+import useUserStore from '../stores/userStore'
 
-const Blog = ({ user }) => {
+const Blog = () => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const user = useUserStore((state) => state.user)
   const blogs = useBlogStore((state) => state.blogs)
   const likeBlog = useBlogStore((state) => state.likeBlog)
   const deleteBlog = useBlogStore((state) => state.deleteBlog)

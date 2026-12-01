@@ -1,6 +1,9 @@
 import { Link } from 'react-router'
+import useUserStore from '../stores/userStore'
 
-const Menu = ({ user, onLogout }) => {
+const Menu = () => {
+  const user = useUserStore((state) => state.user)
+  const logout = useUserStore((state) => state.logout)
   const padding = { paddingRight: 8 }
 
   return (
@@ -14,7 +17,7 @@ const Menu = ({ user, onLogout }) => {
             new blog
           </Link>
           <span>
-            {user.name} logged in <button onClick={onLogout}>logout</button>
+            {user.name} logged in <button onClick={logout}>logout</button>
           </span>
         </>
       ) : (

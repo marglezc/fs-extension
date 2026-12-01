@@ -1,4 +1,8 @@
-const Notification = ({ notification }) => {
+import useNotificationStore from '../stores/notificationStore'
+
+const Notification = () => {
+  const notification = useNotificationStore((state) => state.notification)
+
   if (!notification) {
     return null
   }

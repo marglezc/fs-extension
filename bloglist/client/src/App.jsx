@@ -10,6 +10,7 @@ import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
+import useNotificationStore from './stores/notificationStore'
 
 const STORAGE_KEY = 'loggedBlogappUser'
 
@@ -24,20 +25,13 @@ const App = () => {
     }
     return null
   })
-  const [notification, setNotification] = useState(null)
+  const notify = useNotificationStore((state) => state.notify)
 
   useEffect(() => {
     blogService.getAll().then((initialBlogs) => {
       setBlogs(initialBlogs)
     })
   }, [])
-
-  const notify = (message, type = 'info') => {
-    setNotification({ message, type })
-    setTimeout(() => {
-      setNotification(null)
-    }, 5000)
-  }
 
   const handleLogin = async (credentials) => {
     try {
@@ -88,7 +82,7 @@ const App = () => {
       <Menu user={user} onLogout={handleLogout} />
       <ErrorBoundary>
         <h1>blog app</h1>
-        <Notification notification={notification} />
+        <Notification />
         <Routes>
           <Route path="/" element={<BlogList blogs={blogs} />} />
           <Route

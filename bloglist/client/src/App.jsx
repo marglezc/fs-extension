@@ -20,7 +20,7 @@ const App = () => {
   }, [initializeBlogs])
 
   return (
-    <div>
+    <div className="container">
       <Menu />
       <ErrorBoundary>
         <h1>blog app</h1>

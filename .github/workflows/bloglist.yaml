@@ -1,11 +1,42 @@
-name: bloglist tests
+name: bloglist CI/CD pipeline
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install client dependencies
+        working-directory: bloglist/client
+        run: npm ci
+      - name: Lint client
+        working-directory: bloglist/client
+        run: npm run lint
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install client dependencies
+        working-directory: bloglist/client
+        run: npm ci
+      - name: Build client
+        working-directory: bloglist/client
+        run: npm run build
+
   test:
     runs-on: ubuntu-latest
 
@@ -55,3 +86,15 @@ jobs:
           name: playwright-report
           path: bloglist-tests/playwright-report/
           retention-days: 14
+
+  tag_release:
+    needs: [lint, build, test]
+    if: ${{ github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '#skip') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump version and push tag
+        uses: anothrNick/github-tag-action@4ed44965e0db8dab2b466a16da04aec3cc312fd8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BUMP: patch
